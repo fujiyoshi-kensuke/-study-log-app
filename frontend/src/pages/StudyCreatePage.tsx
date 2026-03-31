@@ -4,16 +4,20 @@ import { useState } from "react";
 function StudyCreatePage() {
 
     const [newTitle, setNewTitle] = useState("");
+    const [newContent, setNewContent] = useState("");
+    const [newStudyMinutes, setNewStudyMinutes] = useState("");
+    const [newStudyDate, setNewStudyDate] = useState("");
+    const [newTags, setNewTags] = useState("");
     const navigate = useNavigate();
 
     async function handleCreateStudy() {
         const newStudyLog = {
             id: 4,
             title: newTitle,
-            studyDate: "2024-06-01",
-            content: "新しい学習記録の内容",
-            studyMinutes: 90,
-            tags: ["React", "TypeScript"]
+            studyDate: newStudyDate,
+            content: newContent,
+            studyMinutes: Number(newStudyMinutes),
+            tags: newTags.split(",").map((tag) => tag.trim())
         }
         await fetch('http://localhost:3000/studies', {
             method: 'POST',
@@ -33,6 +37,26 @@ function StudyCreatePage() {
             placeholder="タイトル"
             value={newTitle}
             onChange={(event) => setNewTitle(event.target.value)}
+        />
+        <textarea
+            placeholder="内容"
+            value={newContent}
+            onChange={(event) => setNewContent(event.target.value)}
+        />
+        <input
+            placeholder="学習時間（分）"
+            value={newStudyMinutes}
+            onChange={(event) => setNewStudyMinutes(event.target.value)}
+        />
+        <input
+            type="date"
+            value={newStudyDate}
+            onChange={(event) => setNewStudyDate(event.target.value)}
+        />
+        <input
+            placeholder="タグ（カンマ区切り）"
+            value={newTags}
+            onChange={(event) => setNewTags(event.target.value)}
         />
         <button onClick={handleCreateStudy}>登録</button>
         <Link to="/">戻る</Link>
