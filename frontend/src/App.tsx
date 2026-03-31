@@ -1,8 +1,10 @@
 import './App.css'
 import StudyLogItem from './components/StudyLogItem';
+import type { StudyLog } from './types/studyLog';
+
 function App() {
 
-  const studyLogs = [
+  const studyLogs: StudyLog[] = [
     {id: 1, studyDate: "2024-06-01", title: "学習タイトル", content: "Reactの基礎を学習", studyMinutes: 120, tags:["React", "JavaScript"]},
     {id: 2, studyDate: "2024-06-02", title: "学習タイトル2", content: "JavaScriptの基礎を学習", studyMinutes: 90, tags: ["JavaScript"]}
   ];
@@ -28,6 +30,7 @@ function App() {
           {studyLogs.map((log) => (
             <StudyLogItem
               key={log.id}
+              id={log.id}
               title={log.title}
               studyDate={log.studyDate}
               content={log.content}

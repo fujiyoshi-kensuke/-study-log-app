@@ -1,12 +1,6 @@
-type StudyLogItemProps = {
-    title: string;
-    studyDate: string;
-    content: string;
-    studyMinutes: number;
-    tags: string[];
-}
+import type { StudyLog } from '../types/studyLog'
 
-function StudyLogItem(props : StudyLogItemProps) {
+function StudyLogItem(props : StudyLog) {
     return (
         <li>
             <h3>{props.title}</h3>
