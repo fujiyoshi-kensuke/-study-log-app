@@ -46,19 +46,23 @@ function App() {
       <div>
         <h2>学習記録</h2>
         <p>合計学習時間: {Math.floor(totalStudyMinutes / 60)}時間 {totalStudyMinutes % 60}分</p>
-        <ul>
-          {filteredStudyLogs.map((log) => (
-            <StudyLogItem
-              key={log.id}
-              id={log.id}
-              title={log.title}
-              studyDate={log.studyDate}
-              content={log.content}
-              studyMinutes={log.studyMinutes}
-              tags={log.tags}
-            />
-          ))}
-        </ul>
+        <div>
+          {filteredStudyLogs.length > 0 ?
+            <ul>
+              {filteredStudyLogs.map((log) => (
+                <StudyLogItem
+                  key={log.id}
+                  id={log.id}
+                  title={log.title}
+                  studyDate={log.studyDate}
+                  content={log.content}
+                  studyMinutes={log.studyMinutes}
+                  tags={log.tags}
+                />
+              ))}
+            </ul> : 
+            <p>該当する学習記録がありません。</p>}
+        </div>
       </div>
 
     </div>
