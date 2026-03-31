@@ -1,6 +1,7 @@
 import './App.css'
 import StudyLogItem from './components/StudyLogItem';
 import type { StudyLog } from './types/studyLog';
+import { useState } from 'react';
 
 function App() {
 
@@ -9,7 +10,22 @@ function App() {
     {id: 2, studyDate: "2024-06-02", title: "学習タイトル2", content: "JavaScriptの基礎を学習", studyMinutes: 90, tags: ["JavaScript"]}
   ];
 
-  const totalStudyMinutes = studyLogs.reduce((total, log) => {
+  const [searchKeyword, setSearchKeyword] = useState("");
+
+  function handleSearchChange(event: React.ChangeEvent<HTMLInputElement>) {
+    setSearchKeyword(event.target.value);
+  }
+
+  const filteredStudyLogs = studyLogs.filter((log) => {
+    const keyword = searchKeyword.toLowerCase();
+    return (
+      log.title.toLowerCase().includes(keyword) ||
+      log.content.toLowerCase().includes(keyword) ||
+      log.tags.some(tag => tag.toLowerCase().includes(keyword))
+    );
+  });
+
+  const totalStudyMinutes = filteredStudyLogs.reduce((total, log) => {
       return total + log.studyMinutes;
     }, 0);
   return (
@@ -20,14 +36,18 @@ function App() {
       </div>
 
       <div>
-        <input placeholder="検索..." />
+        <input
+          placeholder="検索..."
+          value={searchKeyword}
+          onChange={handleSearchChange}
+        />
       </div>
 
       <div>
         <h2>学習記録</h2>
         <p>合計学習時間: {Math.floor(totalStudyMinutes / 60)}時間 {totalStudyMinutes % 60}分</p>
         <ul>
-          {studyLogs.map((log) => (
+          {filteredStudyLogs.map((log) => (
             <StudyLogItem
               key={log.id}
               id={log.id}
