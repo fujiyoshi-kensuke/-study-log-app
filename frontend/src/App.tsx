@@ -29,13 +29,13 @@ function App() {
       return total + log.studyMinutes;
     }, 0);
   return (
-    <div>
-      <div>
+    <div className="app">
+      <div className="header">
         <h1>Study Log App</h1>
         <p>学習記録アプリ</p>
       </div>
 
-      <div>
+      <div className="search-area">
         <input
           placeholder="検索..."
           value={searchKeyword}
@@ -43,12 +43,22 @@ function App() {
         />
       </div>
 
-      <div>
+      <div className="study-section">
         <h2>学習記録</h2>
         <p>合計学習時間: {Math.floor(totalStudyMinutes / 60)}時間 {totalStudyMinutes % 60}分</p>
         <div>
           {filteredStudyLogs.length > 0 ?
-            <ul>
+            <table className="study-table">
+              <thead>
+                <tr>
+                  <th>タイトル</th>
+                  <th>学習日付</th>
+                  <th>内容</th>
+                  <th>学習時間</th>
+                  <th>タグ</th>
+                </tr>
+              </thead>
+              <tbody>
               {filteredStudyLogs.map((log) => (
                 <StudyLogItem
                   key={log.id}
@@ -60,8 +70,9 @@ function App() {
                   tags={log.tags}
                 />
               ))}
-            </ul> : 
-            <p>該当する学習記録がありません。</p>}
+              </tbody>
+            </table> : 
+            <p className="empty-message">該当する学習記録がありません。</p>}
         </div>
       </div>
 
