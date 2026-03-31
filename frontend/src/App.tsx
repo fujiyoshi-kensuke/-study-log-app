@@ -1,20 +1,26 @@
 import './App.css'
 import StudyLogItem from './components/StudyLogItem';
 import type { StudyLog } from './types/studyLog';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 function App() {
 
-  const studyLogs: StudyLog[] = [
-    {id: 1, studyDate: "2024-06-01", title: "学習タイトル", content: "Reactの基礎を学習", studyMinutes: 120, tags:["React", "JavaScript"]},
-    {id: 2, studyDate: "2024-06-02", title: "学習タイトル2", content: "JavaScriptの基礎を学習", studyMinutes: 90, tags: ["JavaScript"]}
-  ];
+  const [studyLogs, setStudyLogs] = useState<StudyLog[]>([]);
 
   const [searchKeyword, setSearchKeyword] = useState("");
 
   function handleSearchChange(event: React.ChangeEvent<HTMLInputElement>) {
     setSearchKeyword(event.target.value);
   }
+
+  useEffect(() => {
+    async function fetchStudyLogs() {
+      const response = await fetch('http://localhost:3000/studies');
+      const data = await response.json();
+      setStudyLogs(data);
+    }
+    fetchStudyLogs();
+  }, []);
 
   const filteredStudyLogs = studyLogs.filter((log) => {
     const keyword = searchKeyword.toLowerCase();
