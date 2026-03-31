@@ -7,6 +7,13 @@ app.get('/', (req, res) => {
     res.send('Backend server is running');
 });
 
+app.get('/studies', (req, res) => {
+    res.json([
+        { id: 1, title: 'Reactの基礎', studyDate: '2024-06-01', content: 'Reactの基本的な使い方を学習', studyMinutes: 120, tags: ['React', 'JavaScript'] },
+        { id: 2, title: 'Node.jsの基礎', studyDate: '2024-06-02', content: 'Node.jsの基本的な使い方を学習', studyMinutes: 90, tags: ['Node.js', 'JavaScript'] },
+    ]);
+});
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });
