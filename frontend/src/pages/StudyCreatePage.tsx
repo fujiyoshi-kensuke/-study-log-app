@@ -11,9 +11,12 @@ function StudyCreatePage() {
     const navigate = useNavigate();
 
     async function handleCreateStudy() {
+        if (!newTitle.trim()){
+            alert("タイトルを入力してください");
+            return;
+        }
         const newStudyLog = {
-            id: 4,
-            title: newTitle,
+            title: newTitle.trim(),
             studyDate: newStudyDate,
             content: newContent,
             studyMinutes: Number(newStudyMinutes),
