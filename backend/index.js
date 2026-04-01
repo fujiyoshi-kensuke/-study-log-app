@@ -17,24 +17,34 @@ const studyLogs = [
     ];
 
 app.get('/studies', async (req, res) => {
-    const result = await pool.query('SELECT * FROM studies');
-    const formattedStudies = result.rows.map(study => ({
-        id: study.id,
-        title: study.title,
-        studyDate: study.study_date.toISOString().slice(0, 10),
-        content: study.content,
-        studyMinutes: study.study_minutes,
-        tags: study.tags
-    }));
-    res.json(formattedStudies);
+    try {
+        const result = await pool.query('SELECT * FROM studies');
+        const formattedStudies = result.rows.map(study => ({
+            id: study.id,
+            title: study.title,
+            studyDate: study.study_date.toISOString().slice(0, 10),
+            content: study.content,
+            studyMinutes: study.study_minutes,
+            tags: study.tags
+        }));
+        res.json(formattedStudies);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Failed to fetch studies' });
+    }
 });
 
 app.post('/studies', async (req, res) => {
-    const { title, studyDate, content, studyMinutes, tags } = req.body;
-    const query = 'INSERT INTO studies (title, study_date, content, study_minutes, tags) VALUES ($1, $2, $3, $4, $5)';
-    const values = [title, studyDate, content, studyMinutes, tags];
-    await pool.query(query, values);
-    res.json({ message: 'Study log added successfully'});
+    try {
+        const { title, studyDate, content, studyMinutes, tags } = req.body;
+        const query = 'INSERT INTO studies (title, study_date, content, study_minutes, tags) VALUES ($1, $2, $3, $4, $5)';
+        const values = [title, studyDate, content, studyMinutes, tags];
+        await pool.query(query, values);
+        res.json({ message: 'Study log added successfully'});
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Failed to add study log' });
+    }
 });
 
 app.listen(PORT, () => {
