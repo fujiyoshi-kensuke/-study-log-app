@@ -15,11 +15,32 @@ function StudyCreatePage() {
             alert("タイトルを入力してください");
             return;
         }
+        if (!newContent.trim()){
+            alert("内容を入力してください");
+            return;
+        }
+        if (!newStudyMinutes){
+            alert("学習時間を入力してください");
+            return;
+        }
+        const minutes = Number(newStudyMinutes);
+        if (Number.isNaN(minutes) || minutes <= 0){
+            alert("学習時間は正の数で入力してください");
+            return;
+        }
+        if (!newStudyDate){
+            alert("学習日を入力してください");
+            return;
+        }
+        // if (!newTags.trim()){
+        //     alert("タグを入力してください");
+        //     return;
+        // }
         const newStudyLog = {
             title: newTitle.trim(),
             studyDate: newStudyDate,
             content: newContent,
-            studyMinutes: Number(newStudyMinutes),
+            studyMinutes: minutes,
             tags: newTags.split(",").map((tag) => tag.trim())
         }
         await fetch('http://localhost:3000/studies', {
@@ -29,6 +50,13 @@ function StudyCreatePage() {
             },
             body: JSON.stringify(newStudyLog)
         });
+
+        setNewTitle("");
+        setNewContent("");
+        setNewStudyMinutes("");
+        setNewStudyDate("");
+        setNewTags("");
+
         navigate("/");
         console.log(newStudyLog);
     }
@@ -47,6 +75,7 @@ function StudyCreatePage() {
             onChange={(event) => setNewContent(event.target.value)}
         />
         <input
+            type="number"
             placeholder="学習時間（分）"
             value={newStudyMinutes}
             onChange={(event) => setNewStudyMinutes(event.target.value)}
