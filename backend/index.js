@@ -60,6 +60,41 @@ app.delete('/studies/:id', async (req, res) => {
     }
 });
 
+app.get('/studies/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const query = 'SELECT * FROM studies WHERE id = $1';
+        const values = [id];
+        const result = await pool.query(query, values);
+        const study = result.rows[0];
+        const formattedStudy = {
+            id: study.id,
+            title: study.title,
+            studyDate: study.study_date.toISOString().slice(0, 10),
+            content: study.content,
+            studyMinutes: study.study_minutes,
+            tags: study.tags
+        };
+        res.json(formattedStudy);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Failed to fetch study log' });
+    }
+});
+
+app.put('/studies/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { title, studyDate, content, studyMinutes, tags } = req.body;
+        const query = 'UPDATE studies SET title = $1, study_date = $2, content = $3, study_minutes = $4, tags = $5 WHERE id = $6';
+        const values = [title, studyDate, content, studyMinutes, tags, id];
+        await pool.query(query, values);
+        res.json({ message: 'Study log updated successfully' });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Failed to update study log' });
+    }
+});
 
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
