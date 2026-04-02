@@ -3,6 +3,7 @@ import StudyLogItem from '../components/StudyLogItem';
 import type { StudyLog } from '../types/studyLog';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Header from '../components/Header';
 
 function StudyListPage () {
     const [studyLogs, setStudyLogs] = useState<StudyLog[]>([]);
@@ -44,56 +45,71 @@ function StudyListPage () {
     }
 
     return (
-        <div className="app">
-            <div className="header">
-                <h1>Study Log App</h1>
-                <p>学習記録アプリ</p>
-            </div>
+        <div>
+            <Header />
+            <div className="app">
+                <div className="page-header">
+                    <h2>Study Logs</h2>
+                    <Link to="/create" className="new-log-button">
+                        New Log
+                    </Link>
+                </div>
 
-            <div className="search-area">
-                <input
-                placeholder="検索..."
-                value={searchKeyword}
-                onChange={handleSearchChange}
-                />
-            </div>
+                <div className="search-box">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="search-icon"
+                    >
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.3-4.3"></path>
+                    </svg>
 
-            <div className="create-area">
-                <Link to="/create">新規作成</Link>
-            </div>
+                    <input
+                        placeholder="Search by title, content, or tags..."
+                        value={searchKeyword}
+                        onChange={handleSearchChange}
+                    />
+                </div>
 
-            <div className="study-section">
-                <h2>学習記録</h2>
-                <p>合計学習時間: {Math.floor(totalStudyMinutes / 60)}時間 {totalStudyMinutes % 60}  分</p>
-                <div>
-                    {filteredStudyLogs.length > 0 ?
-                    <table className="study-table">
-                        <thead>
-                            <tr>
-                            <th>タイトル</th>
-                            <th>学習日付</th>
-                            <th>内容</th>
-                            <th>学習時間</th>
-                            <th>タグ</th>
-                            <th>操作</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {filteredStudyLogs.map((log) => (
-                                <StudyLogItem
-                                key={log.id}
-                                id={log.id}
-                                title={log.title}
-                                studyDate={log.studyDate}
-                                content={log.content}
-                                studyMinutes={log.studyMinutes}
-                                tags={log.tags}
-                                onDelete={handleDeleteStudy}
-                                />
-                            ))}
-                        </tbody>
-                    </table> :
-                    <p className="empty-message">該当する学習記録がありません。</p>}
+                <div className="study-section">
+                    <p>Total Study Time: {Math.floor(totalStudyMinutes / 60)} hours {totalStudyMinutes % 60} minutes</p>
+                    <div>
+                        {filteredStudyLogs.length > 0 ?
+                        <table className="study-table">
+                            <thead>
+                                <tr>
+                                <th className="col-title">Title</th>
+                                <th className="col-date">Study Date</th>
+                                <th className="col-time">Study Time</th>
+                                <th className="col-tags">Tags</th>
+                                <th className="col-actions">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {filteredStudyLogs.map((log) => (
+                                    <StudyLogItem
+                                    key={log.id}
+                                    id={log.id}
+                                    title={log.title}
+                                    studyDate={log.studyDate}
+                                    content={log.content}
+                                    studyMinutes={log.studyMinutes}
+                                    tags={log.tags}
+                                    onDelete={handleDeleteStudy}
+                                    />
+                                ))}
+                            </tbody>
+                        </table> :
+                        <p className="empty-message">No matching study records found.</p>}
+                    </div>
                 </div>
             </div>
         </div>

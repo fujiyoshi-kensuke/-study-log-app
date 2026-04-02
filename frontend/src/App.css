@@ -1,53 +1,251 @@
 .app {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 32px 24px;
+  width: 100%;
+  margin: 0;
+  padding: 32px 24px 48px;
 }
 
-.header {
-  margin-bottom: 24px;
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
 }
 
-.header h1 {
-  margin-bottom: 8px;
+.page-header h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.new-log-button {
+  display: inline-block;
+  padding: 14px 22px;
+  background: #2563eb;
+  color: white;
+  border-radius: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.new-log-button:hover {
+  background: #1d4ed8;
 }
 
 .search-area {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
-.search-area input {
+.search-box {
+  position: relative;
   width: 100%;
-  max-width: 400px;
-  padding: 10px 12px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
 }
 
-.study-section h2 {
-  margin-bottom: 8px;
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 18px 20px 18px 48px;
+  font-size: 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 18px;
+  background: white;
+  outline: none;
+  color: #111827;
+}
+
+.search-box input:focus {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.study-section p {
+  margin: 0 0 16px;
+  color: #4b5563;
 }
 
 .study-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-top: 16px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
 }
 
 .study-table th,
 .study-table td {
-  padding: 12px;
+  padding: 18px 20px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #e5e7eb;
   vertical-align: top;
 }
 
 .study-table th {
-  background-color: #f5f5f5;
+  background-color: #f9fafb;
+  color: #6b7280;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.study-table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .empty-message {
   margin-top: 16px;
-  color: #666;
+  color: #6b7280;
+}
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.header-nav {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.header-nav a {
+  color: #4b5563;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header-nav a:hover {
+  color: #111827;
+}
+
+.header-nav a:first-child {
+  color: #2563eb;
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 24px 16px 40px;
+  }
+
+  .site-header {
+    padding: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header-nav {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .study-table th,
+  .study-table td {
+    padding: 14px 12px;
+    font-size: 14px;
+  }
+}
+
+.study-title {
+  color: #111827;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.study-content-preview {
+  color: #6b7280;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.edit-link,
+.delete-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.edit-link {
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.edit-link:hover {
+  color: #1d4ed8;
+}
+
+.delete-button {
+  border: none;
+  background: none;
+  color: #dc2626;
+  cursor: pointer;
+  padding: 0;
+}
+
+.delete-button:hover {
+  color: #b91c1c;
+}
+
+.col-title {
+  width: 45%;
+}
+
+.col-date {
+  width: 180px;
+  white-space: nowrap;
+}
+
+.col-time {
+  width: 140px;
+  white-space: nowrap;
+}
+
+.col-tags {
+  width: 160px;
+}
+
+.col-actions {
+  width: 180px;
+  white-space: nowrap;
+  text-align: center;
 }
