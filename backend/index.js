@@ -47,6 +47,20 @@ app.post('/studies', async (req, res) => {
     }
 });
 
+app.delete('/studies/:id', async (req, res) => {
+    try {
+        const { id } = req.params;
+        const query = 'DELETE FROM studies WHERE id = $1';
+        const values = [id];
+        await pool.query(query, values);
+        res.json({ message: 'Study log deleted successfully' });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Failed to delete study log' });
+    }
+});
+
+
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
 });

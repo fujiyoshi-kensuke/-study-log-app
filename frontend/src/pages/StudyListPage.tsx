@@ -13,12 +13,13 @@ function StudyListPage () {
         setSearchKeyword(event.target.value);
     }
 
-    useEffect(() => {
-        async function fetchStudyLogs() {
+    async function fetchStudyLogs() {
         const response = await fetch('http://localhost:3000/studies');
         const data = await response.json();
         setStudyLogs(data);
-        }
+    }
+
+    useEffect(() => {
         fetchStudyLogs();
     }, []);
 
@@ -30,9 +31,17 @@ function StudyListPage () {
         log.tags.some(tag => tag.toLowerCase().includes(keyword))
         );
     });
+
     const totalStudyMinutes = filteredStudyLogs.reduce((total, log) => {
         return total + log.studyMinutes;
         }, 0);
+
+    async function handleDeleteStudy(id: number) {
+        await fetch(`http://localhost:3000/studies/${id}`, {
+            method: 'DELETE'
+        });
+        await fetchStudyLogs();
+    }
 
     return (
         <div className="app">
@@ -66,6 +75,7 @@ function StudyListPage () {
                             <th>内容</th>
                             <th>学習時間</th>
                             <th>タグ</th>
+                            <th>操作</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -78,6 +88,7 @@ function StudyListPage () {
                                 content={log.content}
                                 studyMinutes={log.studyMinutes}
                                 tags={log.tags}
+                                onDelete={handleDeleteStudy}
                                 />
                             ))}
                         </tbody>
