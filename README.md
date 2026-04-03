@@ -3,6 +3,7 @@
 ## Overview
 
 Study Log App is a web application for managing study records. Users can create, read, update, and delete study logs. This project uses a frontend, a backend, and a database.
+
 ![Study Log App Screenshot](images/study-list-page.png)
 
 ## Features
@@ -17,6 +18,7 @@ Study Log App is a web application for managing study records. Users can create,
 
 - React
 - TypeScript
+- Vite
 - Express
 - PostgreSQL
 - React Router
@@ -47,4 +49,8 @@ Create a `backend/.env` file and set the following variables:
 - Add better validation for edit forms
 - Add user feedback messages for successful actions
 - Refactor the frontend components
-- Deploy the application
+
+## Demo
+
+- Frontend: https://study-log-app-sandy.vercel.app/
+- Backend API: https://study-log-app-backend.onrender.com
