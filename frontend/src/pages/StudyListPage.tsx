@@ -4,6 +4,7 @@ import type { StudyLog } from '../types/studyLog';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
+import { API_BASE_URL } from '../lib/api';
 
 function StudyListPage () {
     const [studyLogs, setStudyLogs] = useState<StudyLog[]>([]);
@@ -15,7 +16,7 @@ function StudyListPage () {
     }
 
     async function fetchStudyLogs() {
-        const response = await fetch('http://localhost:3000/studies');
+        const response = await fetch(`${API_BASE_URL}/studies`);
         const data = await response.json();
         setStudyLogs(data);
     }
@@ -38,7 +39,7 @@ function StudyListPage () {
         }, 0);
 
     async function handleDeleteStudy(id: number) {
-        await fetch(`http://localhost:3000/studies/${id}`, {
+        await fetch(`${API_BASE_URL}/studies/${id}`, {
             method: 'DELETE'
         });
         await fetchStudyLogs();

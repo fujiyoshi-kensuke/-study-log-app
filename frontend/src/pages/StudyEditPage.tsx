@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import Header from '../components/Header';
+import { API_BASE_URL } from '../lib/api';
 
 function StudyEditPage() {
     const { id } = useParams();
@@ -16,7 +17,7 @@ function StudyEditPage() {
 
     useEffect(() => {
         async function fetchStudyLog() {
-            const response = await fetch(`http://localhost:3000/studies/${id}`);
+            const response = await fetch(`${API_BASE_URL}/studies/${id}`);
             const data = await response.json();
             setEditedTitle(data.title);
             setEditedContent(data.content);
@@ -58,7 +59,7 @@ function StudyEditPage() {
             tags: tags
         }
 
-        const response = await fetch(`http://localhost:3000/studies/${id}`, {
+        const response = await fetch(`${API_BASE_URL}/studies/${id}`, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json'

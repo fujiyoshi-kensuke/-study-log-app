@@ -1,6 +1,7 @@
 import { Link, useNavigate} from "react-router-dom";
 import { useState } from "react";
 import Header from "../components/Header";
+import { API_BASE_URL } from '../lib/api';
 
 function StudyCreatePage() {
 
@@ -45,7 +46,7 @@ function StudyCreatePage() {
             studyMinutes: minutes,
             tags: tags
         }
-        await fetch('http://localhost:3000/studies', {
+        await fetch(`${API_BASE_URL}/studies`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
