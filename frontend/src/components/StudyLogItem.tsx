@@ -16,7 +16,15 @@ function StudyLogItem(props : StudyLogItemProps) {
             </td>
             <td>{props.studyDate}</td>
             <td>{props.studyMinutes}min</td>
-            <td>{props.tags.join(", ")}</td>
+            <td className="col-tags">
+                <div className="table-tag-list">
+                    {props.tags.map((tag, index) => (
+                    <span key={index} className="tag-pill">
+                        {tag}
+                    </span>
+                    ))}
+                </div>
+            </td>
             <td>
                 <div className="action-buttons">
                     <Link to={`/edit/${props.id}`} className="edit-link">

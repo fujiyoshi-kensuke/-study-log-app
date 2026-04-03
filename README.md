@@ -3,6 +3,7 @@
 ## Overview
 
 Study Log App is a web application for managing study records. Users can create, read, update, and delete study logs. This project uses a frontend, a backend, and a database.
+![Study Log App Screenshot](images/study-list-page.png)
 
 ## Features
 
