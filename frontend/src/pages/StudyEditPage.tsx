@@ -97,7 +97,7 @@ function StudyEditPage() {
                     <div className="form-group">
                         <label>Title</label>
                         <input
-                            placeholder="タイトル"
+                            placeholder="Enter study log title..."
                             value={editedTitle}
                             onChange={(event) => setEditedTitle(event.target.value)}
                         />
@@ -105,7 +105,7 @@ function StudyEditPage() {
                     <div className="form-group">
                         <label>Content</label>
                         <textarea
-                            placeholder="内容"
+                            placeholder="Describe what you studied..."
                             value={editedContent}
                             onChange={(event) => setEditedContent(event.target.value)}
                         />
@@ -120,10 +120,10 @@ function StudyEditPage() {
                             />
                         </div>
                         <div className="form-group">
-                            <label>Study Minutes</label>
+                            <label>Duration (minutes)</label>
                             <input
                                 type="number"
-                                placeholder="学習時間（分）"
+                                placeholder="60"
                                 value={editedStudyMinutes}
                                 onChange={(event) => setEditedStudyMinutes(event.target.value)}
                             />
@@ -155,8 +155,8 @@ function StudyEditPage() {
                         </div>
                     )}
                     <div className="form-actions">
-                        <button type="button" onClick={handleUpdateStudy}>更新</button>
-                        <Link to="/">戻る</Link>
+                        <button type="button" onClick={handleUpdateStudy}>Save Changes</button>
+                        <Link to="/">Cancel</Link>
                     </div>
                 </form>
             </div>

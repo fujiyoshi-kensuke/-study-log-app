@@ -7,7 +7,7 @@ function StudyCreatePage() {
     const [newTitle, setNewTitle] = useState("");
     const [newContent, setNewContent] = useState("");
     const [newStudyMinutes, setNewStudyMinutes] = useState("");
-    const [newStudyDate, setNewStudyDate] = useState("");
+    const [newStudyDate, setNewStudyDate] = useState(new Date().toISOString().split("T")[0]);
     const navigate = useNavigate();
     const [tagInput, setTagInput] = useState("");
     const [tags, setTags] = useState<string[]>([]);
@@ -56,7 +56,7 @@ function StudyCreatePage() {
         setNewTitle("");
         setNewContent("");
         setNewStudyMinutes("");
-        setNewStudyDate("");
+        setNewStudyDate(new Date().toISOString().split("T")[0]);
         setTags([]);
         setTagInput("");
 
@@ -87,7 +87,7 @@ function StudyCreatePage() {
                     <div className="form-group">
                         <label>Title</label>
                         <input
-                            placeholder="タイトル"
+                            placeholder="Enter study log title..."
                             value={newTitle}
                             onChange={(event) => setNewTitle(event.target.value)}
                         />
@@ -95,7 +95,7 @@ function StudyCreatePage() {
                     <div className="form-group">
                         <label>Content</label>
                         <textarea
-                            placeholder="内容"
+                            placeholder="Describe what you studied..."
                             value={newContent}
                             onChange={(event) => setNewContent(event.target.value)}
                         />
@@ -110,10 +110,10 @@ function StudyCreatePage() {
                             />
                         </div>
                         <div className="form-group">
-                            <label>Study Minutes</label>
+                            <label>Duration (minutes)</label>
                             <input
                                 type="number"
-                                placeholder="学習時間（分）"
+                                placeholder="60"
                                 value={newStudyMinutes}
                                 onChange={(event) => setNewStudyMinutes(event.target.value)}
                             />
@@ -145,8 +145,8 @@ function StudyCreatePage() {
                         </div>
                     )}
                     <div className="form-actions">
-                        <button type="button" onClick={handleCreateStudy}>登録</button>
-                        <Link to="/">戻る</Link>
+                        <button type="button" onClick={handleCreateStudy}>Create Log</button>
+                        <Link to="/">Cancel</Link>
                     </div>
                 </form>
             </div>

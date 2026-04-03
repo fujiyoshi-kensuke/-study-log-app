@@ -108,7 +108,10 @@ function StudyListPage () {
                                 ))}
                             </tbody>
                         </table> :
-                        <p className="empty-message">No matching study records found.</p>}
+                        <div className="empty-state">
+                            <p className="empty-message">No study logs yet. Create your first one!</p>
+                        </div>
+                        }
                     </div>
                 </div>
             </div>
