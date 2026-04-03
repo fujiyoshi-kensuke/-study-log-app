@@ -80,7 +80,9 @@ function StudyListPage () {
                 </div>
 
                 <div className="study-section">
-                    <p>Total Study Time: {Math.floor(totalStudyMinutes / 60)} hours {totalStudyMinutes % 60} minutes</p>
+                    {filteredStudyLogs.length > 0 && (
+                        <p>Total Study Time: {Math.floor(totalStudyMinutes / 60)} hours {totalStudyMinutes % 60} minutes</p>
+                    )}
                     <div>
                         {filteredStudyLogs.length > 0 ?
                         <table className="study-table">
