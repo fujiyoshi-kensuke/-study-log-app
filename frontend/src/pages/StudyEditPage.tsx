@@ -1,43 +1,61 @@
-import { useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import type { StudyLog } from '../types/studyLog';
-import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header';
 
 function StudyEditPage() {
     const { id } = useParams();
-    const [studyLog, setStudyLog] = useState<StudyLog | null>(null);
     const navigate = useNavigate();
 
     const [editedTitle, setEditedTitle] = useState("");
     const [editedContent, setEditedContent] = useState("");
     const [editedStudyMinutes, setEditedStudyMinutes] = useState("");
     const [editedStudyDate, setEditedStudyDate] = useState("");
-    const [editedTags, setEditedTags] = useState("");
+    const [tagInput, setTagInput] = useState("");
+    const [tags, setTags] = useState<string[]>([]);
 
     useEffect(() => {
         async function fetchStudyLog() {
             const response = await fetch(`http://localhost:3000/studies/${id}`);
             const data = await response.json();
-            setStudyLog(data);
             setEditedTitle(data.title);
             setEditedContent(data.content);
             setEditedStudyMinutes(data.studyMinutes.toString());
             setEditedStudyDate(data.studyDate);
-            setEditedTags(data.tags.join(', '));
+            setTags(data.tags);
 
         }
         fetchStudyLog();
     }, [id]);
 
     async function handleUpdateStudy() {
-        console.log("Update study log with ID:", id);
+        if (!editedTitle.trim()){
+            alert("タイトルを入力してください");
+            return;
+        }
+        if (!editedContent.trim()){
+            alert("内容を入力してください");
+            return;
+        }
+        if (!editedStudyMinutes){
+            alert("学習時間を入力してください");
+            return;
+        }
+        const minutes = Number(editedStudyMinutes);
+        if (Number.isNaN(minutes) || minutes <= 0){
+            alert("学習時間は正の数で入力してください");
+            return;
+        }
+        if (!editedStudyDate){
+            alert("学習日を入力してください");
+            return;
+        }
         const updatedStudyLog = {
             title: editedTitle.trim(),
             content: editedContent.trim(),
-            studyMinutes: Number(editedStudyMinutes),
+            studyMinutes: minutes,
             studyDate: editedStudyDate,
-            tags: editedTags.split(', ').map((tag) => tag.trim())
+            tags: tags
         }
 
         const response = await fetch(`http://localhost:3000/studies/${id}`, {
@@ -48,24 +66,102 @@ function StudyEditPage() {
             body: JSON.stringify(updatedStudyLog)
         });
         console.log("Response status:", response.status);
-        navigate('/');
+        if (response.ok) {
+            navigate('/');
+        }else{
+            alert("学習記録の更新に失敗しました");
+            return;
+        }
     }
+
+    function handleAddTag() {
+        const trimmedTag = tagInput.trim();
+        if (trimmedTag && !tags.includes(trimmedTag)) {
+            setTags([...tags, trimmedTag]);
+        }
+        setTagInput("");
+    }
+
+    function handleRemoveTag(tagToRemove: string) {
+        setTags(tags.filter(tag => tag !== tagToRemove));
+    }
+
 
     return (
         <div>
-            <h1>Study Edit Page</h1>
-            <p>Editing study log with ID: {id}</p>
-            <input
-                placeholder={"タイトルを編集"}
-                value={editedTitle}
-                onChange={(event) => setEditedTitle(event.target.value)}
-            />
-            <button
-                onClick={handleUpdateStudy}
-            >
-                Save
-            </button>
+        <Header />
+        <div className="app">
+            <div className="form-page">
+                <h2>Edit Study Log</h2>
+                <form className="form-card">
+                    <div className="form-group">
+                        <label>Title</label>
+                        <input
+                            placeholder="タイトル"
+                            value={editedTitle}
+                            onChange={(event) => setEditedTitle(event.target.value)}
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Content</label>
+                        <textarea
+                            placeholder="内容"
+                            value={editedContent}
+                            onChange={(event) => setEditedContent(event.target.value)}
+                        />
+                    </div>
+                    <div className="form-row">
+                        <div className="form-group">
+                            <label>Study Date</label>
+                            <input
+                                type="date"
+                                value={editedStudyDate}
+                                onChange={(event) => setEditedStudyDate(event.target.value)}
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label>Study Minutes</label>
+                            <input
+                                type="number"
+                                placeholder="学習時間（分）"
+                                value={editedStudyMinutes}
+                                onChange={(event) => setEditedStudyMinutes(event.target.value)}
+                            />
+                        </div>
+                    </div>
+                    <div className="form-group">
+                        <label>Tags</label>
+                        <div className="tag-input-row">
+                            <input
+                            placeholder="Add a tag..."
+                            value={tagInput}
+                            onChange={(event) => setTagInput(event.target.value)}
+                            />
+                            <button type="button" onClick={handleAddTag}>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                    {tags.length > 0 && (
+                        <div className="tag-list">
+                            {tags.map((tag, index) => (
+                            <span key={index} className="tag-pill">
+                                {tag}
+                                <button type="button" onClick={() => handleRemoveTag(tag)}>
+                                ×
+                                </button>
+                            </span>
+                            ))}
+                        </div>
+                    )}
+                    <div className="form-actions">
+                        <button type="button" onClick={handleUpdateStudy}>更新</button>
+                        <Link to="/">戻る</Link>
+                    </div>
+                </form>
+            </div>
         </div>
+    </div>
     );
 }
 

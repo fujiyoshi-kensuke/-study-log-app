@@ -1,5 +1,6 @@
 import { Link, useNavigate} from "react-router-dom";
 import { useState } from "react";
+import Header from "../components/Header";
 
 function StudyCreatePage() {
 
@@ -7,8 +8,9 @@ function StudyCreatePage() {
     const [newContent, setNewContent] = useState("");
     const [newStudyMinutes, setNewStudyMinutes] = useState("");
     const [newStudyDate, setNewStudyDate] = useState("");
-    const [newTags, setNewTags] = useState("");
     const navigate = useNavigate();
+    const [tagInput, setTagInput] = useState("");
+    const [tags, setTags] = useState<string[]>([]);
 
     async function handleCreateStudy() {
         if (!newTitle.trim()){
@@ -41,7 +43,7 @@ function StudyCreatePage() {
             studyDate: newStudyDate,
             content: newContent,
             studyMinutes: minutes,
-            tags: newTags.split(",").map((tag) => tag.trim())
+            tags: tags
         }
         await fetch('http://localhost:3000/studies', {
             method: 'POST',
@@ -55,43 +57,100 @@ function StudyCreatePage() {
         setNewContent("");
         setNewStudyMinutes("");
         setNewStudyDate("");
-        setNewTags("");
+        setTags([]);
+        setTagInput("");
 
         navigate("/");
         console.log(newStudyLog);
     }
 
+
+    function handleAddTag() {
+        const trimmedTag = tagInput.trim();
+        if (trimmedTag && !tags.includes(trimmedTag)) {
+            setTags([...tags, trimmedTag]);
+        }
+        setTagInput("");
+    }
+
+    function handleRemoveTag(tagToRemove: string) {
+        setTags(tags.filter(tag => tag !== tagToRemove));
+    }
+
     return(
     <div>
-        <h2>新規作成ページ</h2>
-        <input
-            placeholder="タイトル"
-            value={newTitle}
-            onChange={(event) => setNewTitle(event.target.value)}
-        />
-        <textarea
-            placeholder="内容"
-            value={newContent}
-            onChange={(event) => setNewContent(event.target.value)}
-        />
-        <input
-            type="number"
-            placeholder="学習時間（分）"
-            value={newStudyMinutes}
-            onChange={(event) => setNewStudyMinutes(event.target.value)}
-        />
-        <input
-            type="date"
-            value={newStudyDate}
-            onChange={(event) => setNewStudyDate(event.target.value)}
-        />
-        <input
-            placeholder="タグ（カンマ区切り）"
-            value={newTags}
-            onChange={(event) => setNewTags(event.target.value)}
-        />
-        <button onClick={handleCreateStudy}>登録</button>
-        <Link to="/">戻る</Link>
+        <Header />
+        <div className="app">
+            <div className="form-page">
+                <h2>Create Study Log</h2>
+                <form className="form-card">
+                    <div className="form-group">
+                        <label>Title</label>
+                        <input
+                            placeholder="タイトル"
+                            value={newTitle}
+                            onChange={(event) => setNewTitle(event.target.value)}
+                        />
+                    </div>
+                    <div className="form-group">
+                        <label>Content</label>
+                        <textarea
+                            placeholder="内容"
+                            value={newContent}
+                            onChange={(event) => setNewContent(event.target.value)}
+                        />
+                    </div>
+                    <div className="form-row">
+                        <div className="form-group">
+                            <label>Study Date</label>
+                            <input
+                                type="date"
+                                value={newStudyDate}
+                                onChange={(event) => setNewStudyDate(event.target.value)}
+                            />
+                        </div>
+                        <div className="form-group">
+                            <label>Study Minutes</label>
+                            <input
+                                type="number"
+                                placeholder="学習時間（分）"
+                                value={newStudyMinutes}
+                                onChange={(event) => setNewStudyMinutes(event.target.value)}
+                            />
+                        </div>
+                    </div>
+                    <div className="form-group">
+                        <label>Tags</label>
+                        <div className="tag-input-row">
+                            <input
+                            placeholder="Add a tag..."
+                            value={tagInput}
+                            onChange={(event) => setTagInput(event.target.value)}
+                            />
+                            <button type="button" onClick={handleAddTag}>
+                                Add
+                            </button>
+                        </div>
+                    </div>
+                    {tags.length > 0 && (
+                        <div className="tag-list">
+                            {tags.map((tag, index) => (
+                            <span key={index} className="tag-pill">
+                                {tag}
+                                <button type="button" onClick={() => handleRemoveTag(tag)}>
+                                ×
+                                </button>
+                            </span>
+                            ))}
+                        </div>
+                    )}
+                    <div className="form-actions">
+                        <button type="button" onClick={handleCreateStudy}>登録</button>
+                        <Link to="/">戻る</Link>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>);
 }
 
