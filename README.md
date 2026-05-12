@@ -21,6 +21,7 @@ Study Log App is a web application for managing study records. Users can create,
 - Vite
 - Express
 - PostgreSQL
+- Neon
 - React Router
 - Node.js
 
@@ -28,20 +29,16 @@ Study Log App is a web application for managing study records. Users can create,
 
 1. Clone this repository.
 2. Install dependencies in both `frontend` and `backend`.
-3. Create a PostgreSQL database.
-4. Set environment variables in `backend/.env`.
+3. Create a PostgreSQL database (e.g. Neon).
+4. Set `DATABASE_URL` in `backend/.env`.
 5. Run the backend server.
 6. Run the frontend server.
 
 ## Environment Variables
 
-Create a `backend/.env` file and set the following variables:
+Create a `backend/.env` file and set the following variable:
 
-- `DB_USER`
-- `DB_HOST`
-- `DB_NAME`
-- `DB_PASSWORD`
-- `DB_PORT`
+- `DATABASE_URL`
 
 ## Future Improvements
 
@@ -49,6 +46,12 @@ Create a `backend/.env` file and set the following variables:
 - Add better validation for edit forms
 - Add user feedback messages for successful actions
 - Refactor the frontend components
+
+## Deployment
+
+- Frontend: Vercel
+- Backend: Render
+- Database: Neon
 
 ## Demo
 
